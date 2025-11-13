@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { width: 420px; max-height: 600px; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f9fafb; overflow-y: auto; }
+    .header { background: white; padding: 16px 20px; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; gap: 10px; }
+    .logo-icon { width: 32px; height: 32px; background: linear-gradient(135deg, #2563eb, #06b6d4); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: white; font-weight: 700; }
+    .logo { color: #111827; font-size: 18px; font-weight: 700; }
+    .content { padding: 20px; }
+    .form-group { margin-bottom: 16px; }
+    .label { display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 8px; }
+    textarea { width: 100%; height: 200px; padding: 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 13px; resize: none; transition: all 0.2s; background: white; }
+    textarea:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+    button { width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.2s; }
+    button:hover { background: #1d4ed8; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .loading { display: none; text-align: center; margin-top: 16px; color: #2563eb; font-size: 13px; font-weight: 500; }
+    .loading.active { display: block; }
+    .result { margin-top: 16px; padding: 16px; background: white; border: 1px solid #e5e7eb; border-radius: 8px; display: none; }
+    .result.active { display: block; animation: slideIn 0.3s ease; }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .score-container { text-align: center; padding: 16px 0; border-bottom: 1px solid #e5e7eb; margin-bottom: 16px; }
+    .score { font-size: 56px; font-weight: 700; color: #2563eb; line-height: 1; }
+    .score-label { font-size: 13px; color: #6b7280; margin-top: 4px; font-weight: 500; }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .metric { background: #f3f4f6; padding: 12px; border-radius: 6px; text-align: center; }
+    .metric-value { font-size: 28px; font-weight: 700; color: #111827; }
+    .metric-label { font-size: 11px; color: #6b7280; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .open-dashboard { margin-top: 12px; padding: 10px; background: #f9fafb; border: 1px solid #e5e7eb; color: #2563eb; border-radius: 6px; cursor: pointer; font-weight: 600; text-align: center; font-size: 13px; transition: all 0.2s; }
+    .open-dashboard:hover { background: #eff6ff; border-color: #2563eb; }
+    .error { color: #dc2626; text-align: center; font-size: 13px; padding: 12px; background: #fef2f2; border-radius: 6px; }
+    .skills-section { margin-top: 16px; padding-top: 16px; border-top: 1px solid #e5e7eb; }
+    .skills-title { font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 8px; }
+    .skills-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .skill-tag { font-size: 11px; padding: 4px 8px; border-radius: 4px; }
+    .skill-present { background: #d1fae5; color: #065f46; }
+    .skill-missing { background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo-icon">RX</div>
+    <span class="logo">Runix</span>
+  </div>
+  <div class="content">
+    <div class="form-group">
+      <label class="label">Resume (PDF)</label>
+      <input type="file" id="resume" accept=".pdf" style="display: none;">
+      <div id="fileButton" style="padding: 10px; border: 2px dashed #d1d5db; border-radius: 6px; text-align: center; cursor: pointer; background: white; transition: all 0.2s;">
+        <span id="fileName" style="font-size: 13px; color: #6b7280;">Click to upload resume PDF</span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="label">Job Description</label>
+      <textarea id="jd" placeholder="Paste the job description here...
+
+Example:
+Senior Software Engineer
+• 5+ years experience
+• Required: Python, AWS, Docker
+• Location: Remote"></textarea>
+    </div>
+    <button id="analyze">Analyze with AI</button>
+    <div class="loading" id="loading">Analyzing...</div>
+    <div class="result" id="result"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

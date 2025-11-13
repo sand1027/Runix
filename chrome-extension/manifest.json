@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Runix - Job Analyzer",
+  "version": "1.0.0",
+  "description": "Analyze job descriptions instantly",
+  "permissions": ["activeTab", "storage"],
+  "icons": {
+    "128": "icon.svg"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "128": "icon.svg"
+    }
+  }
+}
